@@ -1,0 +1,378 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\Users\Aziz\Desktop> mongosh
+Current Mongosh Log ID: 6a146570629c6e0ebfabc113
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:          8.3.2
+Using Mongosh:          2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-25T15:46:14.220+01:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin   40.00 KiB
+config  60.00 KiB
+local   72.00 KiB
+test> use contact
+switched to db contact
+contact> show dbs
+admin    40.00 KiB
+config  108.00 KiB
+local    72.00 KiB
+contact> db.createCollection("contactlist")
+{ ok: 1 }
+contact> show dbs
+admin     40.00 KiB
+config   108.00 KiB
+contact    8.00 KiB
+local     72.00 KiB
+contact> bd.contactlist.insertOne({"Last name": "Ben","First name" : "Moris","Email" : "ben@gmail.com" , "age": 26})
+ReferenceError: bd is not defined
+contact> bd.contactlist.insertOne({"Last name": "Ben","First name" : "Moris","Email" : "ben@gmail.com" , "age": 26})
+ReferenceError: bd is not defined
+contact> db.contactlist.insertOne({"Last name": "Ben","First name" : "Moris","Email" : "ben@gmail.com" , "age": 26})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a146890629c6e0ebfabc114')
+}
+contact> db.contactlist.insertOne({"Last name": "Kefi","First name" : "Seif","Email" : "kefi@gmail.com" , "age": 15})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a1468e8629c6e0ebfabc115')
+}
+contact> db.contactlist.insertOne({"Last name": "Emilie","First name" : "Brouge","Email" : "emilie.b@gmail.com" , "age": 40})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a146920629c6e0ebfabc116')
+}
+contact> db.contactlist.insertMany([{"Lastname": "Alex" , "Firstname":"brown","age":4},{"Lastname": "Denzel" , "Firstname": "Washington" "age": 3  }])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:128)
+
+> 1 | db.contactlist.insertMany([{"Lastname": "Alex" , "Firstname":"brown","age":4},{"Lastname": "Denzel" , "Firstname": "Washington" "age": 3  }])
+    |                                                                                                                                 ^
+  2 |
+
+contact> db.contactlist.insertMany([{"Lastname": "Alex" , "Firstname":"brown","age":4},{"Lastname": "Denzel" , "Firstname": "Washington", "age": 3  }])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a146a4e629c6e0ebfabc117'),
+    '1': ObjectId('6a146a4e629c6e0ebfabc118')
+  }
+}
+contact> db.contactlist.find()
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Seif',
+    Email: 'kefi@gmail.com',
+    age: 15
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc117'),
+    Lastname: 'Alex',
+    Firstname: 'brown',
+    age: 4
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.find({_id:6a146a4e629c6e0ebfabc118})
+Uncaught:
+SyntaxError: Identifier directly after number. (1:26)
+
+> 1 | db.contactlist.find({_id:6a146a4e629c6e0ebfabc118})
+    |                           ^
+  2 |
+
+contact> db.contactlist.find({_id:6})
+
+contact>
+
+contact> db.contactlist.find({_id:ObjectId('6a146a4e629c6e0ebfabc118')})
+[
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.find({_id:ObjectId('6a146a4e629c6e0ebfabc118')}) ObjectId('6a146920629c6e0ebfabc116')
+Uncaught:
+SyntaxError: Missing semicolon. (1:63)
+
+> 1 | db.contactlist.find({_id:ObjectId('6a146a4e629c6e0ebfabc118')}) ObjectId('6a146920629c6e0ebfabc116')
+    |                                                                ^
+  2 |
+
+contact> db.contactlist.find({_id:ObjectId('6a146a4e629c6e0ebfabc118')})
+[
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.find({_id:ObjectId('6a146920629c6e0ebfabc116')})
+[
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  }
+]
+contact> db.contactlist.find({"Lastname":"Kefi"})
+
+contact> db.contactlist.find({"Lastname":"Kefi"})
+
+contact> db.contactlist.find({"Last name":"Kefi"})
+[
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Seif',
+    Email: 'kefi@gmail.com',
+    age: 15
+  }
+]
+contact> db.contactlist.find({"age":{$gt: 18 }})
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  }
+]
+contact> db.contactlist.find({"age":{$lt: 18 }})
+[
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Seif',
+    Email: 'kefi@gmail.com',
+    age: 15
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc117'),
+    Lastname: 'Alex',
+    Firstname: 'brown',
+    age: 4
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.find({"age":{$gt: 18 },"First name":{$regex:"ri"}})
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  }
+]
+contact> db.contactlist.find("First name":{$regex:"i"}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:32)
+
+> 1 | db.contactlist.find("First name":{$regex:"i"}})
+    |                                 ^
+  2 |
+
+contact> db.contactlist.find("First name" {$regex:"i"}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:33)
+
+> 1 | db.contactlist.find("First name" {$regex:"i"}})
+    |                                  ^
+  2 |
+
+contact> db.contactlist.find({"age":{$gt: 18 },"First name":{$regex:"i"}})
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  }
+]
+contact> db.contactlist.find({"age":{$gt: 18 },"First name":{$regex:"o"}})
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  }
+]
+contact> db.contactlist.find()
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Seif',
+    Email: 'kefi@gmail.com',
+    age: 15
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc117'),
+    Lastname: 'Alex',
+    Firstname: 'brown',
+    age: 4
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.updateOne({_id: ObjectId('6a1468e8629c6e0ebfabc115'),{$set: "First name" : "Anis" }})
+Uncaught:
+SyntaxError: Unexpected token (1:68)
+
+> 1 | db.contactlist.updateOne({_id: ObjectId('6a1468e8629c6e0ebfabc115'),{$set: "First name" : "Anis" }})
+    |                                                                     ^
+  2 |
+
+contact> db.contactlist.updateOne(
+|   { _id: ObjectId('6a1468e8629c6e0ebfabc115') },
+|   { $set: { "First name": "Anis" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+contact> db.contactlist.find()
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Anis',
+    Email: 'kefi@gmail.com',
+    age: 15
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc117'),
+    Lastname: 'Alex',
+    Firstname: 'brown',
+    age: 4
+  },
+  {
+    _id: ObjectId('6a146a4e629c6e0ebfabc118'),
+    Lastname: 'Denzel',
+    Firstname: 'Washington',
+    age: 3
+  }
+]
+contact> db.contactlist.deleteMany({"age":{$lt: 5 }})
+{ acknowledged: true, deletedCount: 2 }
+contact> db.contactlist.find()
+[
+  {
+    _id: ObjectId('6a146890629c6e0ebfabc114'),
+    'Last name': 'Ben',
+    'First name': 'Moris',
+    Email: 'ben@gmail.com',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a1468e8629c6e0ebfabc115'),
+    'Last name': 'Kefi',
+    'First name': 'Anis',
+    Email: 'kefi@gmail.com',
+    age: 15
+  },
+  {
+    _id: ObjectId('6a146920629c6e0ebfabc116'),
+    'Last name': 'Emilie',
+    'First name': 'Brouge',
+    Email: 'emilie.b@gmail.com',
+    age: 40
+  }
+]
+contact>
